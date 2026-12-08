@@ -83,3 +83,64 @@ class DiskTests: XCTestCase {
         XCTAssertEqual(decoded.BSDName, "disk10s1")
     }
 }
+
+final class SpaceScannerTests: XCTestCase {
+    private func makeFolder() throws -> URL {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+        addTeardownBlock { try FileManager.default.removeItem(at: url) }
+        return url
+    }
+
+    func testNestedHiddenFoldersAndAllocatedBytes() throws {
+        let folder = try makeFolder()
+        let hidden = folder.appendingPathComponent("project/.cache/.old")
+        try FileManager.default.createDirectory(at: hidden, withIntermediateDirectories: true)
+        let file = hidden.appendingPathComponent(".payload")
+        try Data(repeating: 0x46, count: 65536).write(to: file)
+
+        let scan = try SpaceScanner.scan(folder.path, includeHidden: true)
+        let project = try XCTUnwrap(scan.root.children?.first)
+        let cache = try XCTUnwrap(project.children?.first)
+        let payload = try XCTUnwrap(cache.children?.first?.children?.first)
+        XCTAssertEqual(cache.name, ".cache")
+        XCTAssertEqual(payload.name, ".payload")
+        var info = stat()
+        XCTAssertEqual(lstat(file.path, &info), 0)
+        XCTAssertEqual(payload.bytes, Int64(info.st_blocks) * 512)
+        XCTAssertGreaterThanOrEqual(cache.bytes, payload.bytes)
+        XCTAssertEqual(scan.files, 1)
+        XCTAssertEqual(scan.folders, 3)
+
+        let visible = try SpaceScanner.scan(folder.path, includeHidden: false)
+        XCTAssertEqual(visible.files, 0)
+        XCTAssertEqual(visible.root.children?.first?.children?.count, 0)
+        XCTAssertLessThan(visible.root.bytes, scan.root.bytes)
+    }
+
+    func testLinksAreNotTraversedOrCountedTwice() throws {
+        let folder = try makeFolder()
+        let file = folder.appendingPathComponent("original")
+        try Data(repeating: 1, count: 32768).write(to: file)
+        try FileManager.default.linkItem(at: file, to: folder.appendingPathComponent("hardlink"))
+        try FileManager.default.createSymbolicLink(at: folder.appendingPathComponent("loop"), withDestinationURL: folder)
+        let scan = try SpaceScanner.scan(folder.path, includeHidden: true)
+        let entries = try XCTUnwrap(scan.root.children)
+        XCTAssertEqual(entries.count, 3)
+        XCTAssertEqual(entries.filter { $0.note == .alreadyCounted }.count, 1)
+        XCTAssertNil(entries.first { $0.name == "loop" }?.children)
+    }
+
+    func testInvalidRootAndCancellation() throws {
+        let folder = try makeFolder()
+        XCTAssertThrowsError(try SpaceScanner.scan(folder.appendingPathComponent("absent").path, includeHidden: true))
+        let file = folder.appendingPathComponent("file")
+        try Data().write(to: file)
+        XCTAssertThrowsError(try SpaceScanner.scan(file.path, includeHidden: true))
+        var checks = 0
+        XCTAssertThrowsError(try SpaceScanner.scan(folder.path, includeHidden: true, cancelled: {
+            checks += 1
+            return checks > 1
+        })) { XCTAssertTrue($0 is CancellationError) }
+    }
+}

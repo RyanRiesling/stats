@@ -225,6 +225,8 @@
 		9AF9EE0A24648751005D2270 /* Disk.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 9AF9EE0224648751005D2270 /* Disk.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		9AF9EE0F2464875F005D2270 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AF9EE0E2464875F005D2270 /* main.swift */; };
 		9AF9EE1124648ADC005D2270 /* readers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AF9EE1024648ADC005D2270 /* readers.swift */; };
+		FA3E10000000000000000001 /* SpaceAnalyzerWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA3E00000000000000000001 /* SpaceAnalyzerWindow.swift */; };
+		FA3E10000000000000000000 /* SpaceScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA3E00000000000000000000 /* SpaceScanner.swift */; };
 		AA00000000000000000000A1 /* libIOReport.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 5C1E45552D11D66200525864 /* libIOReport.tbd */; };
 /* End PBXBuildFile section */
 
@@ -778,6 +780,8 @@
 		9AF9EE0524648751005D2270 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		9AF9EE0E2464875F005D2270 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		9AF9EE1024648ADC005D2270 /* readers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = readers.swift; sourceTree = "<group>"; };
+		FA3E00000000000000000001 /* SpaceAnalyzerWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpaceAnalyzerWindow.swift; sourceTree = "<group>"; };
+		FA3E00000000000000000000 /* SpaceScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpaceScanner.swift; sourceTree = "<group>"; };
 		9AF9EE12246492E8005D2270 /* config.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = config.plist; sourceTree = "<group>"; };
 		9AF9EE192464A7B3005D2270 /* config.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = config.plist; sourceTree = "<group>"; };
 		B4B0D81A85B54E94B7118C30 /* build-leveldb.py */ = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = "build-leveldb.py"; sourceTree = "<group>"; };
@@ -1393,6 +1397,8 @@
 			children = (
 				9AF9EE0E2464875F005D2270 /* main.swift */,
 				9AF9EE1024648ADC005D2270 /* readers.swift */,
+				FA3E00000000000000000001 /* SpaceAnalyzerWindow.swift */,
+				FA3E00000000000000000000 /* SpaceScanner.swift */,
 				9A5AF11A2469CE9B00684737 /* popup.swift */,
 				5C23BC0F29A3B5AE00DBA990 /* portal.swift */,
 				9AB7FD7B246B48DB00387FDA /* settings.swift */,
@@ -2446,6 +2452,8 @@
 				9A5AF11B2469CE9B00684737 /* popup.swift in Sources */,
 				5C667EF82F992C45005A2D56 /* preview.swift in Sources */,
 				9AF9EE1124648ADC005D2270 /* readers.swift in Sources */,
+				FA3E10000000000000000001 /* SpaceAnalyzerWindow.swift in Sources */,
+				FA3E10000000000000000000 /* SpaceScanner.swift in Sources */,
 				5C23BC1029A3B5AE00DBA990 /* portal.swift in Sources */,
 				9AB7FD7C246B48DB00387FDA /* settings.swift in Sources */,
 				5CF221192B1F8B90006C583F /* notifications.swift in Sources */,

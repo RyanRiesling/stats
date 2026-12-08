@@ -33,6 +33,7 @@ You can use a combination of any of the variables.
 
 internal class Settings: NSStackView, Settings_v, NSTextFieldDelegate {
     private let title: String
+    private lazy var spaceAnalyzer = SpaceAnalyzerWindow()
     
     private var removableState: Bool = false
     private var updateIntervalValue: Int = 10
@@ -83,6 +84,11 @@ internal class Settings: NSStackView, Settings_v, NSTextFieldDelegate {
     
     public func load(widgets: [widget_t]) {
         self.subviews.forEach{ $0.removeFromSuperview() }
+
+        let analyze = NSButton(title: localizedString("Analyze disk space…"), target: self, action: #selector(showSpaceAnalyzer))
+        self.addArrangedSubview(PreferencesSection([
+            PreferencesRow(localizedString("Disk space"), component: analyze)
+        ]))
         
         self.addArrangedSubview(PreferencesSection([
             PreferencesRow(localizedString("Update interval"), component: self.selectView(
@@ -154,6 +160,10 @@ internal class Settings: NSStackView, Settings_v, NSTextFieldDelegate {
         }
     }
     
+    @objc private func showSpaceAnalyzer() {
+        self.spaceAnalyzer.present()
+    }
+
     internal func setList(_ list: Disks) {
         DispatchQueue.main.async(execute: {
             let disks = list.map{ $0.mediaName }

@@ -584,3 +584,24 @@
 "Login to System Stats to see your devices" = "登入 System Stats 以查看您的裝置"; // qwen3.8:27b
 "Monitor HTTP, ICMP and custom endpoints" = "監控 HTTP、ICMP 及自訂端點"; // qwen3.8:27b
 "Monitor and control your Macs from anywhere. Sign in to your System Stats account to see all your devices and hosts in one place." = "從任何地方監控並控制您的 Mac。登入您的 System Stats 帳戶，即可在同一處查看所有裝置和主機。"; // qwen3.8:27b
+
+// Disk space analyzer
+"Analyze disk space…" = "分析磁碟空間…";
+"Disk space analyzer" = "磁碟空間分析";
+"Include hidden files and folders" = "包含隱藏檔案和資料夾";
+"Choose folder…" = "選擇資料夾…";
+"Folder path" = "資料夾路徑";
+"Scan" = "掃描";
+"Reveal in Finder" = "在 Finder 中顯示";
+"Disk space" = "磁碟用量";
+"Share of folder" = "佔上層資料夾比例";
+"Date modified" = "修改日期";
+"Scan cancelled." = "已取消掃描。";
+"Enter an absolute folder path." = "請輸入資料夾的絕對路徑。";
+"Choose a directory to scan." = "請選擇要掃描的資料夾。";
+"Scanning %0" = "正在掃描 %0";
+"Scanned %0 items in %1" = "已掃描 %1 中的 %0 個項目";
+"%0 files · %1 folders · %2 unreadable" = "%0 個檔案 · %1 個資料夾 · %2 個項目無法讀取";
+"Unreadable" = "無法讀取";
+"Other volume" = "其他卷宗";
+"Counted elsewhere" = "已在其他路徑計入";

@@ -55,6 +55,12 @@ Stats is an application that allows you to monitor your macOS system.
 
 ## FAQs
 
+### How do I find large hidden folders?
+
+Select **Disk** in the Stats sidebar and open its settings using the gear in the window toolbar. In the **Module** tab, click **Analyze disk space…**. Leave the path at `/` to scan the startup disk, or choose a folder. **Include hidden files and folders** is enabled by default. Click **Scan**, expand a folder, and click the **Disk space** or **Date modified** column to sort its contents. Select an item and click **Reveal in Finder** to inspect it.
+
+Sizes reflect allocated disk blocks. The analyzer counts hard links once, reports unreadable entries and marks other mounted volumes so you can select them for a separate scan. The scanner is adapted from [Space](https://github.com/exelban/space).
+
 ### How do you change the order of the menu bar icons?
 macOS decides the order of the menu bar items not `Stats` - it may change after the first reboot after installing Stats.
 

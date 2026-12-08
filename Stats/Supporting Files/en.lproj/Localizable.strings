@@ -584,3 +584,24 @@
 "Login to System Stats to see your devices" = "Login to System Stats to see your devices";
 "Monitor HTTP, ICMP and custom endpoints" = "Monitor HTTP, ICMP and custom endpoints";
 "Monitor and control your Macs from anywhere. Sign in to your System Stats account to see all your devices and hosts in one place." = "Monitor and control your Macs from anywhere. Sign in to your System Stats account to see all your devices and hosts in one place.";
+
+// Disk space analyzer
+"Analyze disk space…" = "Analyze disk space…";
+"Disk space analyzer" = "Disk space analyzer";
+"Include hidden files and folders" = "Include hidden files and folders";
+"Choose folder…" = "Choose folder…";
+"Folder path" = "Folder path";
+"Scan" = "Scan";
+"Reveal in Finder" = "Reveal in Finder";
+"Disk space" = "Disk space";
+"Share of folder" = "Share of folder";
+"Date modified" = "Date modified";
+"Scan cancelled." = "Scan cancelled.";
+"Enter an absolute folder path." = "Enter an absolute folder path.";
+"Choose a directory to scan." = "Choose a directory to scan.";
+"Scanning %0" = "Scanning %0";
+"Scanned %0 items in %1" = "Scanned %0 items in %1";
+"%0 files · %1 folders · %2 unreadable" = "%0 files · %1 folders · %2 unreadable";
+"Unreadable" = "Unreadable";
+"Other volume" = "Other volume";
+"Counted elsewhere" = "Counted elsewhere";
